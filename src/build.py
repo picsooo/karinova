@@ -84,7 +84,7 @@ def head(lg,p):
 <link rel="icon" href="/assets/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 </head>
 <body class="{'home' if p==0 else 'inner'}">
 '''
@@ -104,14 +104,14 @@ def header(lg,p):
 def footer(lg):
     u=UI[lg]
     nav=''.join('<a href="%s">%s</a>'%(url(lg,i),e(u['nav'][i])) for i in range(6))
-    return f'''<footer><div class="zl"></div><div class="wrap">
+    return f'''<footer><div class="wrap">
 <div class="fb"><b>KARINOVA</b><small>BUSINESS SOLUTIONS</small></div>
 <div class="sg">{e(u['tag'])}</div>
 <nav>{nav}</nav>
 <div class="fc"><a href="mailto:{MAIL}">{MAIL}</a><span dir="ltr">{PHONE}</span><span>{e(u['city'])}</span></div>
 <div class="cp"><span>{e(u['rights'])}</span></div>
 </div></footer>
-<script src="/assets/app.js?v=3" defer></script>
+<script src="/assets/app.js?v=4" defer></script>
 </body></html>'''
 
 def orn(): return '<div class="orn rv d1"><i></i></div>'
@@ -250,7 +250,7 @@ def contact(lg,items):
 
 ICONS=['<path d="M8 40V28M18 40V22M28 40V26M38 40V16M8 18l10-7 10 5 12-9M34 7h6v6"/>','<path d="M4 16l8-3 9 3 6-3 9 3 8-3v16l-6 2-9 8a3 3 0 0 1-4 0l-9-8-12-3zM21 16l-6 7a3 3 0 0 0 4 4l5-4 9 8"/>','<circle cx="24" cy="15" r="6"/><circle cx="9.5" cy="19" r="4.5"/><circle cx="38.5" cy="19" r="4.5"/><path d="M13 40v-5a11 11 0 0 1 22 0v5M3 38v-4a7 7 0 0 1 8-6.5M45 38v-4a7 7 0 0 0-8-6.5"/>','<path d="M14 8h20l9 11-19 22L5 19zM5 19h38M19 8l-4 11 9 22 9-22-4-11"/>']
 
-def home(lg,P):
+def home(lg,P,variant=False):
     u=UI[lg]
     hp=[s for t,s in P[0] if not BTN.match(s)]
     paras=hp[2:5]
@@ -285,13 +285,15 @@ def home(lg,P):
     tx=''
     for i,(a,b,c,d) in enumerate(u['slides']):
         H='h1' if i==0 else 'h2'
-        tx+=f'<div class="stx{" on" if i==0 else ""}"><div class="ey">{e(a)}</div><{H} class="ht">{e(b)}<em>{e(c)}</em></{H}>{"<p>"+e(d)+"</p>" if d else ""}</div>'
+        tx+=f'<div class="stx{" on" if i==0 else ""}"><{H} class="ht">{e(b)}<em>{e(c)}</em></{H}></div>'
     def price_fmt(n): return {'en':'€'+n,'fr':n+' €','ar':n+' €'}[lg]
+    HERO=f'''<div class="hero">{sl}<div class="panel">{tx}<div class="bts"><a class="b f" href="{url(lg,5)}">{e(u['cta'])}</a><a class="b o" href="{url(lg,3)}">{e(u['sol'])}</a></div></div>
+<button class="arw pv" aria-label="Previous">&#8249;</button><button class="arw nx" aria-label="Next">&#8250;</button>
+<div class="dots">{''.join('<button aria-label="Slide %d"%s></button>'%(i+1,' class="on"' if i==0 else '') for i in range(5))}</div></div>'''
+    if variant: return HERO
     h=head(lg,0)+header(lg,0)
     h+=f'''<main>
-<div class="hero">{sl}<div class="panel">{tx}<div class="bts"><a class="b f" href="{url(lg,5)}">{e(u['cta'])}</a><a class="b o" href="{url(lg,3)}">{e(u['sol'])}</a></div></div>
-<button class="arw pv" aria-label="Previous">&#8249;</button><button class="arw nx" aria-label="Next">&#8250;</button>
-<div class="dots">{''.join('<button aria-label="Slide %d"%s></button>'%(i+1,' class="on"' if i==0 else '') for i in range(5))}</div></div>
+{HERO}
 <section class="c" id="about"><div class="wrap">
 <div class="ey rv">{e(u['welcome'])}</div><h2 class="rv d1" dir="ltr">{u['brand2']}</h2>{orn()}
 {''.join('<p class="t rv d2">%s</p>'%e(x) for x in paras)}
@@ -328,7 +330,10 @@ def home(lg,P):
 EXTRA=open(W+'extra.css').read()
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT+'assets')
-open(OUT+'assets/site.css','w').write(open(W+'base.css').read().replace('url(assets/','url(/assets/')+EXTRA)
+CSS=open(W+'base.css').read().replace('url(assets/','url(/assets/')+EXTRA
+MAP={'#138465':'#12604A','#0E6F54':'#0E5541','#0A5C45':'#0A4333','#128062':'#115E48','#0C6249':'#0D5240','#094A38':'#073527','#0A4F3C':'#083A2C','#083F30':'#062C21','rgba(8,70,52':'rgba(7,56,42'}
+for k,v in MAP.items(): CSS=re.sub(re.escape(k),v,CSS,flags=re.I)
+open(OUT+'assets/site.css','w').write(CSS)
 urls=[]
 for lg in ['fr','en','ar']:
     P=pages(lg);assert len(P)==6,(lg,len(P))
@@ -338,6 +343,13 @@ for lg in ['fr','en','ar']:
         else: h=inner(lg,p,P[p])
         d=OUT+url(lg,p).strip('/')+'/';os.makedirs(d,exist_ok=True)
         open(d+'index.html','w').write(h);urls.append(url(lg,p,True))
+P=pages('en');H=home('en',P,True)
+t=head('en',0).replace('<meta name="viewport"','<meta name="robots" content="noindex,nofollow"><meta name="viewport"')+header('en',0)
+t+='<main class="tv">'
+for n,(c,lab) in enumerate([('','Version 1 — Current veil (centre block)'),(' w','Version 2 — Wide veil (small margin on each side)'),(' fl','Version 3 — Veil over the whole image')]):
+    t+='<div class="tvl">%s</div>'%lab+H.replace('<div class="hero">','<div class="hero%s">'%c).replace('<h1 ','<h2 ').replace('</h1>','</h2>')
+t+='</main>'+footer('en')
+os.makedirs(OUT+'en/test-voile',exist_ok=True);open(OUT+'en/test-voile/index.html','w').write(t)
 open(OUT+'index.html','w').write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>KARINOVA Business Solutions</title><meta http-equiv="refresh" content="0;url=/en/"><link rel="canonical" href="%s/en/"><script>location.replace("/en/")</script></head><body><a href="/en/">KARINOVA Business Solutions</a></body></html>'%DOM)
 open(OUT+'sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>%s</loc></url>\n'%x for x in urls)+'</urlset>\n')
 open(OUT+'robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n'%DOM)
