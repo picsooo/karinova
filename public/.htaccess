@@ -4,6 +4,12 @@ RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteRule ^$ /en/ [L,R=302]
 RewriteRule ^(v2|v2-or|v1)\.html$ /en/ [L,R=302]
+<IfModule mod_headers.c>
+<FilesMatch "\.(html|php)$">
+Header set Cache-Control "no-cache, no-store, must-revalidate"
+Header set X-Accel-Expires "0"
+</FilesMatch>
+</IfModule>
 <IfModule mod_expires.c>
 ExpiresActive On
 ExpiresByType image/jpeg "access plus 30 days"
