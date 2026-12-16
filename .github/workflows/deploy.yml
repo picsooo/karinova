@@ -1,0 +1,33 @@
+name: Deploy to karinova.net
+on:
+  push:
+    branches: [main]
+    paths: ['public/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find web root on the FTP account
+        id: root
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          LIST=$(curl -sS --max-time 40 --ssl --insecure --list-only --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/" || curl -sS --max-time 40 --list-only --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/")
+          if echo "$LIST" | grep -qx 'public_html'; then echo "dir=public_html/" >> "$GITHUB_OUTPUT"; else echo "dir=./" >> "$GITHUB_OUTPUT"; fi
+      - name: Upload site
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: loose
+          local-dir: ./public/
+          server-dir: ${{ steps.root.outputs.dir }}

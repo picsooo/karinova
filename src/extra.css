@@ -1,0 +1,98 @@
+
+/* ---- multi-page additions ---- */
+a.ic{display:flex;text-decoration:none}
+.mt{margin-top:38px}
+.b.g{color:#0A4F3C;border-color:#96700C;font-weight:600}.b.g:hover{background:#0C6249;color:#F1D77E;border-color:#0C6249}
+.hp{position:absolute!important;width:1px!important;height:1px;padding:0!important;margin:0!important;border:0!important;overflow:hidden;clip:rect(0 0 0 0);opacity:0}
+.fc{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 34px;margin-top:30px;font-size:14.5px;color:rgba(255,255,255,.85)}
+.fc a:hover{color:var(--gold)}
+footer .cp{justify-content:center}
+.hct .inf{max-width:900px;margin-left:auto;margin-right:auto}
+.inf a:hover{color:#96700C}
+.ph{position:relative;overflow:hidden;text-align:center;color:#fff;padding:86px 0 80px;background:linear-gradient(180deg,#0E6F54,#0A5C45)}
+.ph::before{content:"";position:absolute;inset:0;background:url(/assets/pat.png) center/280px auto;opacity:.09}
+.ph .wrap{position:relative}
+.ph .ey{background:none;-webkit-text-fill-color:#F1D77E;color:#F1D77E;font-size:17px}
+.ph h1{margin-top:18px;font-weight:600;font-size:clamp(30px,4.3vw,56px);letter-spacing:.1em;color:#fff}
+.ph p{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:clamp(19px,2vw,25px);max-width:780px;margin:20px auto 0;line-height:1.5;color:rgba(255,255,255,.94)}
+.pg section{padding:84px 0}
+.pg section:nth-child(even){background:#FCF8EC}
+.pg section:first-child{padding-top:70px}
+.col{max-width:920px;text-align:center}
+.pg h2{margin-top:0}
+.pg h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:25px;letter-spacing:.09em;text-transform:uppercase;color:#0A4F3C;line-height:1.35;margin:52px 0 16px}
+.pg .orn+h3{margin-top:10px}
+.pg section>.col>h3:first-child{margin-top:0}
+.pg h4{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#96700C;margin:40px 0 16px}
+.pg p{font-size:16.5px;font-weight:400;color:#33423c;max-width:800px;margin:0 auto 16px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px;margin:26px 0 10px;text-align:start}
+.kv div{background:rgba(255,255,255,.6);border:1px solid var(--line);padding:26px 24px;border-top:3px solid #C99A22}
+.kv b{display:block;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:18.5px;letter-spacing:.07em;text-transform:uppercase;color:#96700C;margin-bottom:8px;line-height:1.3}
+.kv span{font-size:14.8px;color:#33423c;font-weight:400;line-height:1.7;display:block}
+.ck{list-style:none;max-width:680px;margin:14px auto 10px;text-align:start}
+.ck li{position:relative;padding:12px 0;padding-inline-start:30px;border-bottom:1px solid var(--line);font-size:15.8px;font-weight:400;color:#24332d}
+.ck li::before{content:"";position:absolute;inset-inline-start:4px;top:21px;width:8px;height:8px;background:#C99A22;transform:rotate(45deg)}
+.price{display:inline-block;margin:34px auto 26px;padding:22px 50px;background:linear-gradient(170deg,#128062,#0A5C45);border:1px solid var(--gold);box-shadow:inset 0 0 0 5px #0A5C45,inset 0 0 0 6px rgba(221,180,69,.6)}
+.price b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:30px;color:#F1D77E;letter-spacing:.03em}
+.price small{display:block;margin-top:4px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.cta2{position:relative;text-align:center;padding:84px 0;background:linear-gradient(180deg,#0E6F54,#0A5C45);overflow:hidden}
+.cta2::before{content:"";position:absolute;inset:0;background:url(/assets/pat.png) center/280px auto;opacity:.08}
+.cta2 .wrap{position:relative}
+.cta2 .script{font-size:clamp(40px,5vw,64px);color:#F1D77E;line-height:1.2;margin-bottom:30px}
+.inner .ct{padding:80px 0 100px}
+.inner .ct .wrap{max-width:980px}
+form .ok{display:none}form .ok.show{display:block;font-weight:600}form .ok.err{color:#a3271b}
+form input:invalid:not(:placeholder-shown){border-color:#b5482f}
+@media (max-width:560px){.ph{padding:60px 0 56px}.pg section{padding:60px 0}.pg h3{font-size:21px}.price{padding:18px 26px}.price b{font-size:24px}.fc{flex-direction:column;gap:8px}}
+
+/* ---- Arabic / RTL ---- */
+html[dir=rtl] body{font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;font-weight:400;line-height:1.95}
+html[dir=rtl] .top,html[dir=rtl] .nav,html[dir=rtl] .ey,html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] h4,html[dir=rtl] .ht,html[dir=rtl] .ht em,html[dir=rtl] .panel p,html[dir=rtl] .ph p,html[dir=rtl] .four b,html[dir=rtl] .ic h3,html[dir=rtl] .fv b,html[dir=rtl] .band p,html[dir=rtl] .inf span,html[dir=rtl] form label,html[dir=rtl] footer nav,html[dir=rtl] .kv b,html[dir=rtl] .pc small,html[dir=rtl] .pc .pr em,html[dir=rtl] .pc .mn,html[dir=rtl] .price small,html[dir=rtl] .b,html[dir=rtl] .nav a.cta,html[dir=rtl] .script,html[dir=rtl] footer .sg{font-family:Amiri,"Traditional Arabic",serif;letter-spacing:0!important;text-transform:none}
+html[dir=rtl] .b,html[dir=rtl] .nav a.cta{font-size:16px;font-weight:700}
+html[dir=rtl] .nav{font-size:18px;font-weight:700}
+html[dir=rtl] .top{font-size:15px}
+html[dir=rtl] .ey{font-size:24px}
+html[dir=rtl] .panel .ey{font-size:22px}
+html[dir=rtl] .ht{font-weight:700;font-size:clamp(30px,3.8vw,50px);line-height:1.5}
+html[dir=rtl] .ht em{font-style:normal;font-weight:700;font-size:clamp(40px,5vw,66px);line-height:1.4}
+html[dir=rtl] .panel p{font-size:clamp(17px,1.7vw,21px);font-weight:700}
+html[dir=rtl] h2{font-weight:700;line-height:1.6}
+html[dir=rtl] h2.script,html[dir=rtl] .band .script,html[dir=rtl] .cta2 .script{font-weight:700;font-size:clamp(38px,4.6vw,58px);padding:0}
+html[dir=rtl] .band .script{font-size:clamp(48px,7vw,92px);line-height:1.5}
+html[dir=rtl] .four b,html[dir=rtl] .fv b{font-size:20px}
+html[dir=rtl] .ic h3{font-size:26px;line-height:1.6}
+html[dir=rtl] .pc h3,html[dir=rtl] .fv b[dir=ltr],html[dir=rtl] h2[dir=ltr],html[dir=rtl] .brand b,html[dir=rtl] .brand small,html[dir=rtl] footer .fb b,html[dir=rtl] footer .fb small{font-family:"Cormorant Garamond",serif}
+html[dir=rtl] h2[dir=ltr]{letter-spacing:.12em!important;text-transform:uppercase}
+html[dir=rtl] .fv b[dir=ltr]{letter-spacing:.2em!important;font-size:21px}
+html[dir=rtl] .pc h3{font-family:"Great Vibes","Cormorant Garamond",serif}
+html[dir=rtl] .pg h3{font-size:27px}html[dir=rtl] .pg h4{font-size:21px}html[dir=rtl] .kv b{font-size:21px}
+html[dir=rtl] .ph h1{font-weight:700;line-height:1.5}
+html[dir=rtl] .ph p{font-style:normal}
+html[dir=rtl] .lg a{margin-left:0;margin-right:14px;font-family:"Cormorant Garamond",serif}
+html[dir=rtl] .nav{margin-left:0;margin-right:auto}
+html[dir=rtl] .burger{margin-left:0;margin-right:auto}
+html[dir=rtl] .panel::before{left:auto;right:-14px;border-left-width:0;border-right-width:2px}
+html[dir=rtl] .panel::after{right:auto;left:-14px;border-right-width:0;border-left-width:2px}
+html[dir=rtl] .four div,html[dir=rtl] .fv,html[dir=rtl] .pc,html[dir=rtl] .inf div{border-left:0;border-right:1px solid var(--line)}
+html[dir=rtl] .four div:first-child,html[dir=rtl] .fv:first-child,html[dir=rtl] .pc:first-child,html[dir=rtl] .inf div:first-child{border-right:0}
+html[dir=rtl] form{text-align:right}
+html[dir=rtl] form label{font-size:17px}
+html[dir=rtl] form input,html[dir=rtl] form select,html[dir=rtl] form textarea{font-family:Tajawal,sans-serif;font-size:16px}
+html[dir=rtl] label.cs{font-family:Tajawal,sans-serif;font-size:14.5px}
+@media (max-width:1100px){html[dir=rtl] .pc{border-right:0}html[dir=rtl] .fv:nth-child(4){border-right:0}}
+@media (max-width:900px){html[dir=rtl] .nav{margin:0}html[dir=rtl] .four div:nth-child(3){border-right:0}}
+@media (max-width:560px){html[dir=rtl] .four div,html[dir=rtl] .fv,html[dir=rtl] .inf div{border-right:0}html[dir=rtl] .ht{font-size:27px}html[dir=rtl] .ht em{font-size:36px}html[dir=rtl] .panel .ey{font-size:17px}html[dir=rtl] .ey{font-size:20px}html[dir=rtl] .panel::before{right:-9px}html[dir=rtl] .panel::after{left:-9px}html[dir=rtl] .top{font-size:12px}}
+
+.nav a{white-space:nowrap}
+html[lang=fr] .nav{font-size:13.5px;gap:22px;letter-spacing:.11em}
+form{position:relative}
+@media (max-width:1180px){
+.burger{display:block}
+.nav,html[lang=fr] .nav,html[dir=rtl] .nav{position:absolute;inset:100% 0 auto 0;background:#0C6249;flex-direction:column;gap:0;padding:8px 5% 26px;margin:0;border-bottom:1px solid var(--line);transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s;font-size:15px;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+html[dir=rtl] .nav{font-size:19px}
+.nav.open{transform:none!important;opacity:1!important;visibility:visible!important}
+.nav a{width:100%;padding:16px 0;border-bottom:1px solid rgba(221,180,69,.2);text-align:center}
+.nav a::after{display:none}
+.nav a.cta{margin-top:16px;border:0}
+.hd .wrap{position:static}.hd{position:sticky}
+}
