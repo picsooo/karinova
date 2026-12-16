@@ -84,7 +84,7 @@ def head(lg,p):
 <link rel="icon" href="/assets/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=5">
 </head>
 <body class="{'home' if p==0 else 'inner'}">
 '''
@@ -111,7 +111,7 @@ def footer(lg):
 <div class="fc"><a href="mailto:{MAIL}">{MAIL}</a><span dir="ltr">{PHONE}</span><span>{e(u['city'])}</span></div>
 <div class="cp"><span>{e(u['rights'])}</span></div>
 </div></footer>
-<script src="/assets/app.js?v=4" defer></script>
+<script src="/assets/app.js?v=5" defer></script>
 </body></html>'''
 
 def orn(): return '<div class="orn rv d1"><i></i></div>'
@@ -291,6 +291,7 @@ def home(lg,P,variant=False):
 <button class="arw pv" aria-label="Previous">&#8249;</button><button class="arw nx" aria-label="Next">&#8250;</button>
 <div class="dots">{''.join('<button aria-label="Slide %d"%s></button>'%(i+1,' class="on"' if i==0 else '') for i in range(5))}</div></div>'''
     if variant: return HERO
+    HERO=HERO.replace('<div class="hero">','<div class="hero fl">')
     h=head(lg,0)+header(lg,0)
     h+=f'''<main>
 {HERO}
@@ -343,13 +344,6 @@ for lg in ['fr','en','ar']:
         else: h=inner(lg,p,P[p])
         d=OUT+url(lg,p).strip('/')+'/';os.makedirs(d,exist_ok=True)
         open(d+'index.html','w').write(h);urls.append(url(lg,p,True))
-P=pages('en');H=home('en',P,True)
-t=head('en',0).replace('<meta name="viewport"','<meta name="robots" content="noindex,nofollow"><meta name="viewport"')+header('en',0)
-t+='<main class="tv">'
-for n,(c,lab) in enumerate([('','Version 1 — Current veil (centre block)'),(' w','Version 2 — Wide veil (small margin on each side)'),(' fl','Version 3 — Veil over the whole image')]):
-    t+='<div class="tvl">%s</div>'%lab+H.replace('<div class="hero">','<div class="hero%s">'%c).replace('<h1 ','<h2 ').replace('</h1>','</h2>')
-t+='</main>'+footer('en')
-os.makedirs(OUT+'en/test-voile',exist_ok=True);open(OUT+'en/test-voile/index.html','w').write(t)
 open(OUT+'index.html','w').write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>KARINOVA Business Solutions</title><meta http-equiv="refresh" content="0;url=/en/"><link rel="canonical" href="%s/en/"><script>location.replace("/en/")</script></head><body><a href="/en/">KARINOVA Business Solutions</a></body></html>'%DOM)
 open(OUT+'sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>%s</loc></url>\n'%x for x in urls)+'</urlset>\n')
 open(OUT+'robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n'%DOM)

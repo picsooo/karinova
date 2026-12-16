@@ -458,3 +458,13 @@ footer{border-top:2px solid var(--gold)}
 @media (max-width:560px){.panel{padding:46px 20px 40px}.band p{font-size:16px}footer .sg{font-size:24px}.tvl{font-size:16px}.hero.w .panel{height:calc(100% - 36px)}}
 html[dir=rtl] .ht,html[dir=rtl] .ht em{padding-bottom:.1em}
 .ic{justify-content:center}.ic .rn{position:relative;top:0;left:auto;right:auto;margin-bottom:14px}
+
+/* ---- full veil + two-colour messages ---- */
+.ht{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#fff;color:#fff;filter:none;text-shadow:0 2px 10px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.4)}
+.ht em{background:linear-gradient(100deg,#D9AE3C 0%,#F3D979 30%,#FFF8D6 50%,#F3D979 70%,#D9AE3C 100%);background-size:240% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
+.stx.on .ht em{animation:kw 1.3s .45s ease-out both,shine 3.6s 1.9s linear infinite}
+@keyframes kw{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes shine{from{background-position:130% 0}to{background-position:-110% 0}}
+@media (prefers-reduced-motion:reduce){.stx.on .ht em{animation:none}}
+.hero.fl .panel{background:rgba(7,56,42,.5);padding-left:8%;padding-right:8%}
+.hero.fl .dots{z-index:5}
