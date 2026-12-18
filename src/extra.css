@@ -196,3 +196,10 @@ footer{background:#0E4732}
 footer::before{background:url(/assets/pat.png?v=2) center top/440px auto;opacity:.3}
 .sol::before{background:url(/assets/pat.png?v=2) center/440px auto;opacity:.26}
 @media (max-width:560px){footer::before,.sol::before{background-size:330px auto}}
+/* ---- 19 dec: titles closer to the intro, CTA in classic italic ---- */
+.pg section:first-child{padding-bottom:26px}
+.pg section+section{padding-top:24px}
+.pg section+section h2{margin-top:0}
+.cta2 .script{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:clamp(30px,3.8vw,46px);letter-spacing:.01em;padding:0}
+html[dir=rtl] .cta2 .script{font-family:Amiri,serif;font-style:normal;font-weight:700}
+@media (max-width:560px){.pg section:first-child{padding-bottom:20px}.pg section+section{padding-top:20px}}

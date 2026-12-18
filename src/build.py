@@ -84,7 +84,7 @@ def head(lg,p):
 <link rel="icon" href="/assets/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=8">
+<link rel="stylesheet" href="/assets/site.css?v=9">
 </head>
 <body class="{'home' if p==0 else 'inner'}">
 '''
@@ -111,7 +111,7 @@ def footer(lg):
 <div class="fc"><a href="mailto:{MAIL}">{MAIL}</a><span dir="ltr">{PHONE}</span><span>{e(u['city'])}</span></div>
 <div class="cp"><span>{e(u['rights'])}</span></div>
 </div></footer>
-<script src="/assets/app.js?v=8" defer></script>
+<script src="/assets/app.js?v=9" defer></script>
 </body></html>'''
 
 def orn(): return '<div class="orn rv d1"><i></i></div>'
@@ -375,7 +375,6 @@ ExpiresByType application/javascript "access plus 7 days"
 </IfModule>
 ''')
 shutil.copy(W+'send.php',OUT+'send.php')
-os.makedirs(OUT+'nuances',exist_ok=True);shutil.copy(W+'nuances.out.html',OUT+'nuances/index.html')
 for f in ['mark.png','pat.png','path.png']+['s%d.jpg'%i for i in range(1,6)]+['s%dm.jpg'%i for i in range(1,6)]:
     shutil.copy('/home/claude/karinova/assets/'+f,OUT+'assets/'+f)
 shutil.copy(W+'app.site.js',OUT+'assets/app.js')
