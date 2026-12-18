@@ -80,11 +80,11 @@ def head(lg,p):
 <link rel="canonical" href="{url(lg,p,True)}">
 {alt}
 <meta property="og:type" content="website"><meta property="og:site_name" content="KARINOVA Business Solutions"><meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(d)}"><meta property="og:url" content="{url(lg,p,True)}"><meta property="og:image" content="{DOM}/assets/s1.jpg"><meta property="og:locale" content="{ {'fr':'fr_FR','en':'en_GB','ar':'ar_DZ'}[lg] }">
-<meta name="theme-color" content="#0C6249">
+<meta name="theme-color" content="#0A2C14">
 <link rel="icon" href="/assets/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=8">
 </head>
 <body class="{'home' if p==0 else 'inner'}">
 '''
@@ -111,7 +111,7 @@ def footer(lg):
 <div class="fc"><a href="mailto:{MAIL}">{MAIL}</a><span dir="ltr">{PHONE}</span><span>{e(u['city'])}</span></div>
 <div class="cp"><span>{e(u['rights'])}</span></div>
 </div></footer>
-<script src="/assets/app.js?v=7" defer></script>
+<script src="/assets/app.js?v=8" defer></script>
 </body></html>'''
 
 def orn(): return '<div class="orn rv d1"><i></i></div>'
@@ -339,6 +339,8 @@ os.makedirs(OUT+'assets')
 CSS=open(W+'base.css').read().replace('url(assets/','url(/assets/')+EXTRA
 MAP={'#138465':'#17634A','#0E6F54':'#12533C','#0A5C45':'#0F4833','#128062':'#155C42','#0C6249':'#12533C','#094A38':'#0C3D2C','#0A4F3C':'#0E4531','#083F30':'#0A3527','rgba(8,70,52':'rgba(18,83,60','rgba(7,56,42':'rgba(18,83,60'}
 for k,v in MAP.items(): CSS=re.sub(re.escape(k),v,CSS,flags=re.I)
+MAP2={'#17634A':'#103D1F','#155C42':'#103D1F','#125A41':'#103D1F','#12533C':'#0A2C14','#0E4732':'#0A2C14','#0F4833':'#07200E','#0B3D2B':'#07200E','#0E4531':'#07200E','#0C3D2C':'#061A0B','#0A3324':'#061A0B','#0A3527':'#061A0B','rgba(18,83,60':'rgba(10,44,20'}
+for k,v in MAP2.items(): CSS=re.sub(re.escape(k),v,CSS,flags=re.I)
 open(OUT+'assets/site.css','w').write(CSS)
 urls=[]
 for lg in ['fr','en','ar']:

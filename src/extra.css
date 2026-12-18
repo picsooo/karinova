@@ -191,3 +191,8 @@ footer{background:#0E4732}
 @media (max-width:1180px){.nav,html[lang=fr] .nav,html[dir=rtl] .nav{background:#0E4732}}
 .pg section+section{padding-top:40px}
 @media (max-width:560px){.pg section+section{padding-top:32px}}
+
+/* ---- 18 dec (3): finer gold motif + deeper green from client reference ---- */
+footer::before{background:url(/assets/pat.png?v=2) center top/440px auto;opacity:.3}
+.sol::before{background:url(/assets/pat.png?v=2) center/440px auto;opacity:.26}
+@media (max-width:560px){footer::before,.sol::before{background-size:330px auto}}
