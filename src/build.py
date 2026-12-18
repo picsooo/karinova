@@ -84,7 +84,7 @@ def head(lg,p):
 <link rel="icon" href="/assets/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/site.css?v=6">
 </head>
 <body class="{'home' if p==0 else 'inner'}">
 '''
@@ -111,7 +111,7 @@ def footer(lg):
 <div class="fc"><a href="mailto:{MAIL}">{MAIL}</a><span dir="ltr">{PHONE}</span><span>{e(u['city'])}</span></div>
 <div class="cp"><span>{e(u['rights'])}</span></div>
 </div></footer>
-<script src="/assets/app.js?v=5" defer></script>
+<script src="/assets/app.js?v=6" defer></script>
 </body></html>'''
 
 def orn(): return '<div class="orn rv d1"><i></i></div>'
@@ -131,7 +131,11 @@ def render_blocks(items):
     while i<n:
         t,s=items[i]
         if t=='p' and BTN.match(s): i+=1;continue
-        if t=='h3': out.append('<h3 class="rv">%s</h3>'%e(s));i+=1;continue
+        if t=='h3':
+            m=re.match(r'^(\d)\.\s+([A-Z]{4,})\s[—–-]\s(.+)$',s)
+            if m: out.append('<div class="stp rv"><i>0%s</i><h3 dir="ltr">%s</h3><p class="sd">%s</p></div>'%(m.group(1),e(m.group(2)),e(m.group(3))))
+            else: out.append('<h3 class="rv">%s</h3>'%e(s))
+            i+=1;continue
         if t=='p':
             if '€' in s or 'يورو' in s:
                 nxt=items[i+1][1] if i+1<n and items[i+1][0]=='p' else ''
@@ -173,9 +177,10 @@ def split_sections(items):
     if cur['h'] or cur['items']: secs.append(cur)
     return secs
 
+PHI={1:1,2:4,3:3,4:5,5:2}
 def cta_band(lg):
     u=UI[lg]
-    return f'<section class="cta2"><div class="wrap"><div class="script rv">{e(u["ready"])}</div><div class="bts rv d1"><a class="b f" href="{url(lg,5)}">{e(u["cta"])}</a><a class="b o" href="{url(lg,3)}">{e(u["discover"])}</a></div></div></section>'
+    return f'<section class="cta2"><div class="wrap"><div class="script rv">{e(u["ready"])}</div><div class="bts rv d1"><a class="b f" href="{url(lg,5)}">{e(u["cta"])}</a><a class="b g" href="{url(lg,3)}">{e(u["discover"])}</a></div></div></section>'
 
 def inner(lg,p,items):
     u=UI[lg];title=u['nav'][p]
@@ -195,7 +200,7 @@ def inner(lg,p,items):
     title=u['nav'][p] if p in (2,3,4) else title
     if p==1: title={'fr':'À propos de KARINOVA','en':'About KARINOVA','ar':'من نحن'}[lg]
     h=head(lg,p)+header(lg,p)
-    h+=f'<main><div class="ph"><div class="wrap"><div class="ey">{e(u["tag"])}</div><h1>{e(title)}</h1>{"<p>"+e(lead)+"</p>" if lead else ""}</div></div>\n<div class="pg">'
+    h+=f'<main><div class="ph ph{PHI[p]}"><div class="wrap"><div class="ey">{e(u["tag"])}</div><h1>{e(title)}</h1>{"<p>"+e(lead)+"</p>" if lead else ""}</div></div>\n<div class="pg">'
     secs=split_sections(items);k=0
     for s in secs:
         k+=1
@@ -238,7 +243,7 @@ def contact(lg,items):
 <p class="ok" role="status"></p>
 </form>'''
     h=head(lg,5)+header(lg,5)
-    h+=f'''<main><div class="ph"><div class="wrap"><div class="ey">{e(u['ct_ey'])}</div><h1>{e(h2[0].rstrip('.'))}</h1><p>{e(lead)}</p></div></div>
+    h+=f'''<main><div class="ph ph2"><div class="wrap"><div class="ey">{e(u['ct_ey'])}</div><h1>{e(h2[0].rstrip('.'))}</h1><p>{e(lead)}</p></div></div>
 <section class="ct"><div class="wrap"><div>
 <h2 class="rv">{e(h3[0])}</h2>{orn()}
 <div class="inf rv d2"><div><span>{e(u['tel'])}</span><a dir="ltr" href="tel:{PHONE.replace(' ','')}">{PHONE}</a></div><div><span>{e(u['mail'])}</span><a href="mailto:{MAIL}">{MAIL}</a></div><div><span>{e(u['addr'])}</span>{e(u['city'])}</div></div>
@@ -332,7 +337,7 @@ EXTRA=open(W+'extra.css').read()
 if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT+'assets')
 CSS=open(W+'base.css').read().replace('url(assets/','url(/assets/')+EXTRA
-MAP={'#138465':'#12604A','#0E6F54':'#0E5541','#0A5C45':'#0A4333','#128062':'#115E48','#0C6249':'#0D5240','#094A38':'#073527','#0A4F3C':'#083A2C','#083F30':'#062C21','rgba(8,70,52':'rgba(7,56,42'}
+MAP={'#138465':'#17634A','#0E6F54':'#12533C','#0A5C45':'#0F4833','#128062':'#155C42','#0C6249':'#12533C','#094A38':'#0C3D2C','#0A4F3C':'#0E4531','#083F30':'#0A3527','rgba(8,70,52':'rgba(18,83,60','rgba(7,56,42':'rgba(18,83,60'}
 for k,v in MAP.items(): CSS=re.sub(re.escape(k),v,CSS,flags=re.I)
 open(OUT+'assets/site.css','w').write(CSS)
 urls=[]
