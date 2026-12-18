@@ -522,3 +522,12 @@ html[dir=rtl] .inf a{font-family:"Cormorant Garamond",serif}
 @media (max-width:700px){.ph1{background-image:url(/assets/s1m.jpg)}.ph2{background-image:url(/assets/s2m.jpg)}.ph3{background-image:url(/assets/s3m.jpg)}.ph4{background-image:url(/assets/s4m.jpg)}.ph5{background-image:url(/assets/s5m.jpg)}}
 @media (max-width:560px){.ph{min-height:300px}.stp i{font-size:46px}.stp{column-gap:14px}.pg section{padding:48px 0}.hero.fl .panel{padding-bottom:26%}.inf div,.inf a{font-size:19px}}
 .ph2 h1{font-size:clamp(27px,3.5vw,46px)}
+/* ---- 18 dec (2): deeper emerald on nav / footer / solutions, titles one notch up ---- */
+.top{background:#0A3324}
+.hd{background:linear-gradient(180deg,#125A41 0%,#0E4732 52%,#0B3D2B 100%)}
+footer{background:#0E4732}
+.sol{background:#0E4732}
+.nav,html[lang=fr] .nav,html[dir=rtl] .nav{--navbg:#0E4732}
+@media (max-width:1180px){.nav,html[lang=fr] .nav,html[dir=rtl] .nav{background:#0E4732}}
+.pg section+section{padding-top:40px}
+@media (max-width:560px){.pg section+section{padding-top:32px}}
