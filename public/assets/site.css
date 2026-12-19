@@ -549,3 +549,5 @@ html[dir=rtl] .cta2 .script{font-family:Amiri,serif;font-style:normal;font-weigh
 /* 19 dec (3) motif modele 4 */
 footer::before{background:url(/assets/pat4.jpg) center top/320px auto;opacity:1}
 .sol::before{background:url(/assets/pat4.jpg) center/320px auto;opacity:1}
+/* 19 dec (4) motif plus discret sur grand ecran */
+@media (min-width:900px){footer::before,.sol::before{opacity:.45;background-size:380px auto}}
