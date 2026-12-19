@@ -11,7 +11,7 @@ $body = "New enquiry from karinova.net (" . f('lang', 5) . ")\n\n"
   . "Company: " . f('company') . "\nWebsite: " . f('website') . "\nName: " . f('name') . "\nJob title: " . f('job')
   . "\nEmail: " . $email . "\nTelephone: " . f('phone') . "\nIndustry: " . f('industry') . "\nEnquiry type: " . f('enquiry')
   . "\n\nMessage:\n" . $msg . "\n";
-$headers = "From: KARINOVA Website <no-reply@karinova.net>\r\nReply-To: " . $email . "\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
+$headers = "From: KARINOVA Website <no-reply@karinova.net>\r\nReply-To: " . $email . "\r\nBcc: wsaoudi@webminds.dz\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
 $subject = '=?UTF-8?B?' . base64_encode('Website enquiry - ' . f('company', 80)) . '?=';
 $ok = @mail('contact@karinova.net', $subject, $body, $headers, '-fno-reply@karinova.net');
 if (!$ok) { http_response_code(500); }

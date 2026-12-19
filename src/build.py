@@ -376,6 +376,7 @@ ExpiresByType application/javascript "access plus 7 days"
 ''')
 shutil.copy(W+'send.php',OUT+'send.php')
 # page motifs retiree (modele 4 retenu)
+
 for f in ['mark.png','pat.png','pat4.jpg','path.png']+['s%d.jpg'%i for i in range(1,6)]+['s%dm.jpg'%i for i in range(1,6)]:
     shutil.copy('/home/claude/karinova/assets/'+f,OUT+'assets/'+f)
 shutil.copy(W+'app.site.js',OUT+'assets/app.js')
