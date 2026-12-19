@@ -375,6 +375,7 @@ ExpiresByType application/javascript "access plus 7 days"
 </IfModule>
 ''')
 shutil.copy(W+'send.php',OUT+'send.php')
+os.makedirs(OUT+'motifs',exist_ok=True);shutil.copy(W+'motifs.out.html',OUT+'motifs/index.html');shutil.copytree(W+'motifs_assets',OUT+'assets/motifs')
 for f in ['mark.png','pat.png','path.png']+['s%d.jpg'%i for i in range(1,6)]+['s%dm.jpg'%i for i in range(1,6)]:
     shutil.copy('/home/claude/karinova/assets/'+f,OUT+'assets/'+f)
 shutil.copy(W+'app.site.js',OUT+'assets/app.js')
