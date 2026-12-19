@@ -19,8 +19,13 @@ jobs:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          LIST=$(curl -sS --max-time 40 --ssl --insecure --list-only --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/" || curl -sS --max-time 40 --list-only --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/")
-          if echo "$LIST" | grep -qx 'public_html'; then echo "dir=public_html/" >> "$GITHUB_OUTPUT"; else echo "dir=./" >> "$GITHUB_OUTPUT"; fi
+          LIST=""
+          for i in 1 2 3; do
+            LIST=$(curl -sS --max-time 30 --ssl --insecure --list-only --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/" || true)
+            if [ -n "$LIST" ]; then break; fi
+            sleep 8
+          done
+          if [ -z "$LIST" ] || echo "$LIST" | grep -qx 'public_html'; then echo "dir=public_html/" >> "$GITHUB_OUTPUT"; else echo "dir=./" >> "$GITHUB_OUTPUT"; fi
       - name: Upload site
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
