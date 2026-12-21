@@ -211,3 +211,6 @@ footer::before{background:url(/assets/pat4.jpg) center top/320px auto;opacity:1}
 .sol::before{background:url(/assets/pat4.jpg) center/320px auto;opacity:1}
 /* 19 dec (4) motif plus discret sur grand ecran */
 @media (min-width:900px){footer::before,.sol::before{opacity:.45;background-size:380px auto}}
+/* 21 dec: textes justifies sur les pages interieures (sens de lecture de chaque langue) */
+.pg p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.pg .sd,.pg .cta2 p,.pg .price p{text-align:inherit;hyphens:manual}
