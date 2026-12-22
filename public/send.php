@@ -52,7 +52,5 @@ $body = "--$b\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Enc
 $headers = "From: KARINOVA Website <no-reply@karinova.net>\r\nReply-To: " . $email . "\r\nMIME-Version: 1.0\r\nContent-Type: multipart/alternative; boundary=\"$b\"";
 $subject = '=?UTF-8?B?' . base64_encode('Nouvelle demande - ' . f('company', 80)) . '?=';
 $ok = @mail('contact@karinova.net', $subject, $body, $headers, '-fno-reply@karinova.net');
-/* TEMP TEST: copie pour verification, a retirer */
-@mail('wsaoudi@webminds.dz', $subject, $body, $headers, '-fno-reply@karinova.net');
 if (!$ok) { http_response_code(500); }
 echo json_encode(array('ok' => (bool)$ok));
