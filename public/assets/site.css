@@ -554,3 +554,6 @@ footer::before{background:url(/assets/pat4.jpg) center top/320px auto;opacity:1}
 /* 21 dec: textes justifies sur les pages interieures (sens de lecture de chaque langue) */
 .pg p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .pg .sd,.pg .cta2 p,.pg .price p{text-align:inherit;hyphens:manual}
+/* 22 dec: motif retenu = modele B (treillis dore) attenue par un voile emeraude */
+footer::before,.sol::before{background:linear-gradient(rgba(10,44,20,.58),rgba(10,44,20,.58)),url(/assets/patb.jpg) center top/165px auto;opacity:1}
+@media (min-width:900px){footer::before,.sol::before{opacity:1;background-size:auto,165px auto}}
